@@ -388,7 +388,10 @@ function reconstructMarkdownFromChunks(chunks: StoredPageChunk[], pageTitle: str
   if (chunks.length === 0) return "";
 
   const summaryKey = pageSummaryChunkKey(url);
-  const body = chunks.filter((chunk) => chunk.logicalKey !== summaryKey);
+  // A body section can use the summary key when the index did not reserve it.
+  const body = chunks.filter(
+    (chunk) => chunk.logicalKey !== summaryKey || chunk.sectionTitle !== "" || chunk.headingPath.length !== 0
+  );
   if (body.length === 0) {
     const summary = chunks[0]!;
     const readable = (chunkText: string) => chunkDisplayText(

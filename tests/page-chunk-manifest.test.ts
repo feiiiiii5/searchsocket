@@ -236,6 +236,23 @@ describe("reconstructing page markdown", () => {
     }
   );
 
+  it("keeps body text under the summary key when summary indexing was disabled", async () => {
+    const collision = chunkRecord(alpha, { key: summaryKey, url, ordinal: 1, text: "__summary__" });
+    collision.metadata.sectionTitle = "__summary__";
+    collision.metadata.headingPath = "__summary__";
+    const fake = createFakeIndex({
+      pages: [pageRecord(alpha, { url, chunkKeys: ["body", summaryKey] })],
+      chunks: [
+        chunkRecord(alpha, { key: "body", url, ordinal: 0, text: "Before the split." }),
+        collision
+      ]
+    });
+
+    expect((await createStore(fake.index).getPage(url, alpha))?.markdown).toBe(
+      "Before the split.\n\n__summary__"
+    );
+  });
+
   it("keeps an ordinary chunk at ordinal zero", async () => {
     const fake = createFakeIndex({
       pages: [pageRecord(alpha, { url, chunkKeys: ["body"] })],
