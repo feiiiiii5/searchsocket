@@ -196,6 +196,23 @@ describe("searchsocketScrollToText", () => {
     expect(hasHighlight).toBe(true);
   });
 
+  it("highlights the starting block instead of the page for a cross-block target", () => {
+    const main = document.createElement("main");
+    main.scrollIntoView = vi.fn();
+    const heading = makeHeading("h2", "Local setup");
+    const paragraph = document.createElement("p");
+    paragraph.textContent = "Create a new project.";
+    main.append(heading, paragraph);
+    document.body.append(main);
+
+    searchsocketScrollToText(makeNavigation({ _sskt: "Local setup Create a new project" }));
+
+    expect(heading.scrollIntoView).toHaveBeenCalled();
+    expect(heading.classList.contains("ssk-highlight")).toBe(true);
+    expect(main.scrollIntoView).not.toHaveBeenCalled();
+    expect(main.classList.contains("ssk-highlight")).toBe(false);
+  });
+
   it("matches text split across multiple inline elements", () => {
     const p = document.createElement("p");
     p.scrollIntoView = vi.fn();
