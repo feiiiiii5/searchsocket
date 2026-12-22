@@ -213,6 +213,28 @@ describe("searchsocketScrollToText", () => {
     expect(main.classList.contains("ssk-highlight")).toBe(false);
   });
 
+  it("keeps the semantic container close to a cross-inline fallback match", () => {
+    const app = document.createElement("div");
+    app.scrollIntoView = vi.fn();
+    const main = document.createElement("main");
+    main.scrollIntoView = vi.fn();
+    const article = document.createElement("article");
+    article.scrollIntoView = vi.fn();
+    const em = document.createElement("em");
+    em.textContent = "Local";
+    article.append(em, " setup");
+    main.append(article);
+    app.append(main);
+    document.body.append(app);
+
+    searchsocketScrollToText(makeNavigation({ _sskt: "Local setup" }));
+
+    expect(article.scrollIntoView).toHaveBeenCalled();
+    expect(article.classList.contains("ssk-highlight")).toBe(true);
+    expect(app.scrollIntoView).not.toHaveBeenCalled();
+    expect(app.classList.contains("ssk-highlight")).toBe(false);
+  });
+
   it("matches text split across multiple inline elements", () => {
     const p = document.createElement("p");
     p.scrollIntoView = vi.fn();

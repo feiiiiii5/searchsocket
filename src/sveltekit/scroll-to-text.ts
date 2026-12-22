@@ -283,7 +283,7 @@ function highlightWithDOM(range: Range): Element | null {
     const start = range.startContainer;
     const element = start instanceof Element ? start : start.parentElement;
     const block = element?.closest(
-      "h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,pre,td,th,figcaption,div"
+      "article,main,section,h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,pre,td,th,figcaption,div"
     );
     if (!block) return null;
     block.classList.add(HIGHLIGHT_CLASS);
